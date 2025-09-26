@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SR-3D Admin — Pricing</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="brand">
+      <img src="logo.svg" alt="SR-3D logo" class="logo">
+      <div><h1>SR-3D Admin</h1><p class="tag">Edit materials & prices</p></div>
+    </div>
+    <nav><a href="index.html">Storefront</a></nav>
+  </header>
+
+  <main class="container" style="max-width:800px">
+    <section class="left">
+      <div class="card">
+        <h2>Edit Materials & Prices</h2>
+        <p>You can add, edit or remove materials here. Changes are stored locally in your browser (localStorage).</p>
+        <div id="materialsList"></div>
+
+        <h3>Add new material</h3>
+        <label>Name<input id="newName"></label>
+        <label>Density (g/cm³)<input id="newDensity" type="number" step="0.01"></label>
+        <label>Price per gram (₹)<input id="newPrice" type="number" step="0.01"></label>
+        <button id="addMat" class="btn">Add Material</button>
+      </div>
+
+      <div class="card">
+        <h3>Defaults</h3>
+        <p>Default prices were set to: PLA ₹6.5/g (editable).</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+  // admin script
+  function loadMaterials(){
+    const saved = localStorage.getItem("sr3d_materials");
+    if (saved) return JSON.parse(saved);
+    const defaults = { "PLA":{density:1.25,price_per_g:6.5}, "ABS":{density:1.04,price_per_g:8.0}, "PVA":{density:1.19,price_per_g:10.0}, "PETG":{density:1.27,price_per_g:9.0} };
+    localStorage.setItem("sr3d_materials", JSON.stringify(defaults));
+    return defaults;
+  }
+  let materials = loadMaterials();
+
+  const materialsList = document.getElementById("materialsList");
+  function render(){
+    materialsList.innerHTML = "";
+    Object.keys(materials).forEach(k => {
+      const m = materials[k];
+      const div = document.createElement("div");
+      div.className = "card";
+      div.innerHTML = `<h4>${k}</h4>
+        <label>Density (g/cm³)<input data-key="${k}" class="dens" value="${m.density}"></label>
+        <label>Price per gram (₹)<input data-key="${k}" class="price" value="${m.price_per_g}"></label>
+        <button data-key="${k}" class="del btn">Delete</button>
+      `;
+      materialsList.appendChild(div);
+    });
+    attachEvents();
+  }
+
+  function attachEvents(){
+    document.querySelectorAll('.dens').forEach(i=>{
+      i.addEventListener('change', e=>{
+        const k=e.target.dataset.key; materials[k].density = Number(e.target.value); save();
+      });
+    });
+    document.querySelectorAll('.price').forEach(i=>{
+      i.addEventListener('change', e=>{
+        const k=e.target.dataset.key; materials[k].price_per_g = Number(e.target.value); save();
+      });
+    });
+    document.querySelectorAll('.del').forEach(b=>{
+      b.addEventListener('click', e=>{
+        const k=b.dataset.key;
+        if(confirm('Delete '+k+'?')){ delete materials[k]; save(); render(); }
+      });
+    });
+  }
+
+  function save(){ localStorage.setItem("sr3d_materials", JSON.stringify(materials)); alert('Saved to browser localStorage.'); }
+
+  document.getElementById('addMat').addEventListener('click', ()=>{
+    const name = document.getElementById('newName').value.trim();
+    const d = parseFloat(document.getElementById('newDensity').value);
+    const p = parseFloat(document.getElementById('newPrice').value);
+    if(!name||isNaN(d)||isNaN(p)){ alert('Fill all fields'); return; }
+    materials[name] = { density: d, price_per_g: p };
+    save(); render();
+    document.getElementById('newName').value=''; document.getElementById('newDensity').value=''; document.getElementById('newPrice').value='';
+  });
+
+  render();
+  </script>
+</body>
+</html>

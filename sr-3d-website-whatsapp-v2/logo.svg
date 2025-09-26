@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect rx="40" width="512" height="512" fill="#0ea5a4"/>
+  <g transform="translate(80,80)" fill="#fff">
+    <path d="M48 64 L160 64 L208 128 L160 192 L48 192 L0 128 Z" opacity="0.95"/>
+    <text x="240" y="170" font-family="Arial" font-size="90" fill="#fff">SR-3D</text>
+  </g>
+</svg>

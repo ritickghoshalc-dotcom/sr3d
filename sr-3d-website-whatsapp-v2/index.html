@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SR-3D — 3D Printing Services</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://unpkg.com/three@0.154.0/build/three.min.js"></script>
+  <script src="https://unpkg.com/three@0.154.0/examples/js/loaders/STLLoader.js"></script>
+  <script src="https://unpkg.com/three@0.154.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="brand">
+      <img src="logo.svg" alt="SR-3D logo" class="logo">
+      <div>
+        <h1>SR-3D</h1>
+        <p class="tag">Fast • Reliable • Local 3D Printing</p>
+      </div>
+    </div>
+    <nav>
+      <a href="#" id="preview-link">Preview & Order</a>
+      <a href="admin.html" id="admin-link">Admin</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="left">
+      <h2>Upload your 3D file for preview</h2>
+      <p>Supported: STL only.</p>
+
+      <div class="upload-area" id="uploadArea">
+        <input id="fileInput" type="file" accept=".stl" />
+        <p>Or drag & drop your STL file here</p>
+      </div>
+
+      <div class="preview-card">
+        <div id="viewer" class="viewer"></div>
+        <div class="model-info">
+          <label>Estimated volume (cm³): <span id="vol">—</span></label><br>
+          <label>Estimated weight (g): <span id="weight">—</span></label><br>
+          <label>Choose material:
+            <select id="materialSelect"></select>
+          </label>
+          <label>Or enter weight manually (g): <input id="manualWeight" type="number" min="0" placeholder="grams"></label>
+          <div class="price-row">Price: <strong id="price">—</strong></div>
+        </div>
+      </div>
+
+      <hr>
+
+      <h3>Checkout</h3>
+      <p>Click below to send your order details via WhatsApp.</p>
+      <button id="waButton" class="btn">Send Order via WhatsApp</button>
+    </section>
+
+    <aside class="right">
+      <div class="card contact">
+        <h3>Contact</h3>
+        <p>SR-3D</p>
+        <p>Ph: 8210372449</p>
+        <p>new colony, road no5, nirmal path, Gamharia-832108</p>
+        <p>WhatsApp: <a href="https://wa.me/918210372449" target="_blank">+91 8210372449</a></p>
+      </div>
+
+      <div class="card howto">
+        <h3>How price is calculated</h3>
+        <ol>
+          <li>We estimate model volume (cm³) from the mesh.</li>
+          <li>We multiply by material density and material price settings.</li>
+          <li>You may override weight manually before checkout.</li>
+        </ol>
+      </div>
+
+      <div class="card logo-sample">
+        <h3>Your Logo</h3>
+        <img src="logo.svg" alt="logo sample">
+      </div>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    © SR-3D — Local 3D printing. Built lightweight for simple hosting.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
